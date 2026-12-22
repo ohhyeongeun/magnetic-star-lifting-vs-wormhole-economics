@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{array}
+
+\title{\textbf{Magnetic-Ring Star Lifting vs.\ Traversable Wormhole Extraction:}\\
+\large Why Solid-Body Scooping Fails and Five Minutes of Exotic Matter Outcost a Century of Solar Harvest}
+
+\author{Hyeon-Geun Oh\\
+\small Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea\\
+\small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+
+\date{December 22, 2026 \quad (Working Paper v0.1.0; DOI release pending)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize and quantitatively evaluate a three-part astroengineering thesis originally posed in Korean: that stellar matter cannot be harvested by mechanical solid-body scooping, that megascale magnetic-ring pinching (\emph{Huff-n-Puff} star lifting) paired with an external collector provides the physically viable pathway, and that maintaining a traversable wormhole for five minutes (300\,s) would vastly exceed the energy value of a century of extracted solar plasma. Using CODATA 2018 / IAU 2015 SI constants, we compare magnetic pressure $P_B = B^2/(2\mu_0)$, plasma beta, and 100-year star-lifting yields against Morris--Thorne exotic-energy scales, thin-shell proxies, and Ford--Roman quantum-inequality bounds. At an industrial baseline allocating $1\%$ of solar luminosity ($0.01\,L_\odot$) at $10\%$ efficiency, a 100-year harvest yields $6.33 \times 10^{21}$\,kg ($1.06 \times 10^{-3}\,M_\oplus$), corresponding to $E_{\mathrm{rest}} = 5.69 \times 10^{38}$\,J and H$\to$He fusion potential $E_{\mathrm{fusion}} = 2.91 \times 10^{36}$\,J. By contrast, the \emph{static} characteristic exotic-energy scale $|E_{\mathrm{MT}}| = c^4 r_0 / G$ for a $1$\,m throat is $1.21 \times 10^{44}$\,J ($2.13 \times 10^5\times$ the 100-year $E_{\mathrm{rest}}$), and for a $1$\,km throat is $1.21 \times 10^{47}$\,J ($2.13 \times 10^8\times$ $E_{\mathrm{rest}}$). A dynamical 300\,s light-crossing turnover proxy cancels $r_0$ and yields $c^5(300\,\mathrm{s})/G \approx 1.09 \times 10^{55}$\,J. All numeric scenarios are explicitly labeled as reproducible model calculations rather than empirical measurements.
+\end{abstract}
+
+\section{Introduction}
+Extracting matter from a main-sequence star (\emph{star lifting}) unlocks a planetary system's largest baryonic reservoir (Criswell, 1985; Beech, 2008). This working paper evaluates a concise engineering hypothesis: solid-body scooping fails in a stellar atmosphere, magnetic-ring pinching coupled with a plasma collector is the physically viable architecture, and maintaining a traversable wormhole for 5 minutes (300\,s) is catastrophically more expensive in exotic energy than the value of 100 years of harvested solar material. This work builds conceptually on the author's prior repository \texttt{stellar-lifting-aestivation-limits-paper} (v0.1.0, DOI release pending).
+
+\section{Why Mechanical Scooping Fails}
+At the solar photosphere ($R_\odot = 6.957 \times 10^8$\,m, $M_\odot = 1.98847 \times 10^{30}$\,kg, $L_\odot = 3.828 \times 10^{26}$\,W):
+\begin{enumerate}
+  \item \textbf{Radiative thermal barrier:} $F_\odot = L_\odot/(4\pi R_\odot^2) \approx 6.294 \times 10^7$\,W\,m$^{-2}$ imposes a blackbody equilibrium temperature of $T_{\mathrm{eff}} = 5772$\,K, exceeding the melting or sublimation point of all known solid materials.
+  \item \textbf{Gravitational extraction cost:} Surface gravity is $g_\odot = 274.208$\,m\,s$^{-2}$, escape velocity is $v_{\mathrm{esc}} = 617.68$\,km\,s$^{-1}$, and specific binding energy is $\varepsilon_{\mathrm{esc}} = G M_\odot / R_\odot = 1.9077 \times 10^{11}$\,J\,kg$^{-1}$.
+  \item \textbf{Plasma and MHD coupling:} Ionized H/He plasma with high magnetic Reynolds number couples strongly to magnetic fields rather than behaving like a granular solid suitable for mechanical scooping.
+\end{enumerate}
+
+\section{Magnetic-Ring Star Lifting Architecture}
+In a Criswell-style \emph{Huff-n-Puff} system, superconducting or megascale magnetic coil rings apply localized magnetic pressure
+\begin{equation}
+  P_B = \frac{B^2}{2\mu_0},
+\end{equation}
+pinching solar plasma and guiding it along open polar field lines to a remote collector station. At $B = 1$\,T, $P_B \approx 3.98 \times 10^5$\,Pa ($\sim 3.93$\,atm), yielding plasma beta $\beta = P_{\mathrm{gas}}/P_B \approx 0.025$ in the photosphere ($P_{\mathrm{gas}} \sim 10^4$\,Pa) and far lower in the chromosphere and corona.
+
+For power allocation $f_L = P_{\mathrm{in}}/L_\odot$ and lifting efficiency $\eta$, the mass-extraction rate is $\dot{M} = \eta f_L L_\odot / \varepsilon_{\mathrm{esc}}$. Over $t_{100} = 3.15576 \times 10^9$\,s (100 years), Table~\ref{tab:lifting} reports model yields computed by \texttt{scripts/compare\_lifting\_vs\_wormhole.py}.
+
+\begin{table}[h]
+\centering
+\caption{Model 100-year magnetic-ring star-lifting yields (SI constants; $X=0.73$, pp-chain $\sim 0.7\%$ efficiency).}
+\label{tab:lifting}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Scenario & $f_L$ & $\eta$ & $\dot{M}$ (kg/s) & $M_{100}$ (kg) & $E_{\mathrm{rest}}$ (J) \\
+\midrule
+Natural Solar Wind & -- & -- & $1.50 \times 10^{9}$ & $4.73 \times 10^{18}$ & $4.25 \times 10^{35}$ \\
+Prototype & $10^{-4}$ & 0.10 & $2.01 \times 10^{10}$ & $6.33 \times 10^{19}$ & $5.69 \times 10^{36}$ \\
+\textbf{Industrial (Baseline)} & $10^{-2}$ & 0.10 & $2.01 \times 10^{12}$ & $6.33 \times 10^{21}$ & $5.69 \times 10^{38}$ \\
+High-Output & $10^{-1}$ & 0.10 & $2.01 \times 10^{13}$ & $6.33 \times 10^{22}$ & $5.69 \times 10^{39}$ \\
+Optimistic Max & $10^{-1}$ & 0.50 & $1.00 \times 10^{14}$ & $3.17 \times 10^{23}$ & $2.85 \times 10^{40}$ \\
+Dyson-Limit Theoretical & $1.0$ & 1.00 & $2.01 \times 10^{15}$ & $6.33 \times 10^{24}$ & $5.69 \times 10^{41}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_magnetic_pressure_and_throughput.png}
+\caption{Magnetic pinch pressure compared with representative solar atmospheric layers (left) and 100-year harvested mass across power allocations (right).}
+\label{fig:mag}
+\end{figure}
+
+\section{Traversable Wormhole Economics (5-Minute Window)}
+For a static, spherically symmetric Morris--Thorne traversable wormhole (Morris \& Thorne, 1988), flaring out at throat radius $r_0$ requires violating the null energy condition ($\rho c^2 + p_r < 0$) using exotic matter (Visser, 1995). Table~\ref{tab:wh} compares the classical static scale $|E_{\mathrm{MT}}(r_0)| = c^4 r_0 / G$, a $1\%$ thin-shell static proxy, and a dynamical 300\,s turnover proxy $E_{\mathrm{dyn}}(300\,\mathrm{s}) = |E_{\mathrm{MT}}| \cdot [300\,\mathrm{s}/(r_0/c)] = c^5(300\,\mathrm{s})/G \approx 1.09 \times 10^{55}$\,J.
+
+\begin{table}[h]
+\centering
+\caption{Order-of-magnitude wormhole exotic-energy scales for throat radius $r_0$ and $\tau = 300$\,s.}
+\label{tab:wh}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r_0$ (m) & $|M_{\mathrm{MT}}|$ ($M_\odot$) & $|E_{\mathrm{MT}}|$ (J) & $1\%$ Thin-Shell (J) & $E_{\mathrm{dyn}}$ (300\,s, J) \\
+\midrule
+0.01 & $6.77 \times 10^{-6}$ & $1.21 \times 10^{42}$ & $1.21 \times 10^{40}$ & $1.09 \times 10^{55}$ \\
+\textbf{1.0} & $6.77 \times 10^{-4}$ & $1.21 \times 10^{44}$ & $1.21 \times 10^{42}$ & $1.09 \times 10^{55}$ \\
+100.0 & $6.77 \times 10^{-2}$ & $1.21 \times 10^{46}$ & $1.21 \times 10^{44}$ & $1.09 \times 10^{55}$ \\
+\textbf{1000.0} & $0.677$ & $1.21 \times 10^{47}$ & $1.21 \times 10^{45}$ & $1.09 \times 10^{55}$ \\
+$6.96 \times 10^{8}$ & $4.71 \times 10^{5}$ & $8.42 \times 10^{52}$ & $8.42 \times 10^{50}$ & $1.09 \times 10^{55}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.90\textwidth]{../figures/fig1_lifting_vs_wormhole_energy.png}
+\caption{Comparison of 100-year magnetic star-lifting energy yields against static, thin-shell, and 5-minute dynamical wormhole exotic-energy scales.}
+\label{fig:comp}
+\end{figure}
+
+While Visser, Kar, and Dadhich (2003) prove mathematically that piecewise wormhole metrics can have arbitrarily small \emph{volume-integrated} NEC violations, doing so enforces extreme thin-shell gradients and leaves Ford--Roman (1996) quantum inequalities severely constraining sustained negative energy density, with no known macroscopic exotic-matter production mechanism.
+
+\section{Conclusion and AI-Assistance Disclosure}
+Even at the static lower-bound characteristic scale, a $1$\,m wormhole throat exceeds 100 years of industrial solar star-lifting rest-mass energy by $2.13 \times 10^5\times$ (and fusion potential by $4.16 \times 10^7\times$). A $1$\,km throat widens the gap to $2.13 \times 10^8\times$ $E_{\mathrm{rest}}$. Magnetic-ring star lifting with external collection remains the only physically grounded pathway.
+
+\textbf{AI-Assistance Disclosure:} This working paper, its Python analysis script, LaTeX formatting, and Korean summary were prepared with AI assistance based on the author's original thesis and metadata specifications. All references were verified against published metadata. The author retains full responsibility for the final manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{beech2008} Beech, M. (2008). \emph{Rejuvenating the Sun and Avoiding Other Global Catastrophes}. Springer. \url{https://doi.org/10.1007/978-0-387-68129-0}
+\bibitem{criswell1985} Criswell, D. R. (1985). Solar System Industrialization: Implications for Interstellar Migrations. In B. R. Finney \& E. M. Jones (Eds.), \emph{Interstellar Migration and the Human Experience} (pp. 50--87). University of California Press.
+\bibitem{ford1996} Ford, L. H., \& Roman, T. A. (1996). Quantum field theory constrains traversable wormhole geometries. \emph{Phys.\ Rev.\ D}, 53(10), 5496--5507. \url{https://doi.org/10.1103/PhysRevD.53.5496}
+\bibitem{morris1988} Morris, M. S., \& Thorne, K. S. (1988). Wormholes in spacetime and their use for interstellar travel: A tool for teaching general relativity. \emph{Am.\ J.\ Phys.}, 56(5), 395--412. \url{https://doi.org/10.1119/1.15620}
+\bibitem{visser1995} Visser, M. (1995). \emph{Lorentzian Wormholes: From Einstein to Hawking}. American Institute of Physics.
+\bibitem{visser2003} Visser, M., Kar, S., \& Dadhich, N. (2003). Traversable wormholes with arbitrarily small energy condition violations. \emph{Phys.\ Rev.\ Lett.}, 90(20), 201102. \url{https://doi.org/10.1103/PhysRevLett.90.201102}
+\end{thebibliography}
+
+\end{document}
