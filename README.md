@@ -1,6 +1,6 @@
 # Magnetic-Ring Star Lifting vs. Traversable Wormhole Extraction
 
-**Working Paper (v0.1.0, DOI release pending)**  
+**Working Paper (revised after v0.1.0, DOI release pending)**  
 **Author:** Hyeon-Geun Oh (`오현근` / `吳賢根`)  
 **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
@@ -16,7 +16,7 @@ This repository contains a Zenodo-ready working paper, reproducible Python calcu
 
 ## Headline Computed Results (Model Calculations)
 
-All figures are computed directly from SI physical constants in `scripts/compare_lifting_vs_wormhole.py` and exported to `data/results.json`. They represent **order-of-magnitude model calculations and theoretical bounds**, not empirical measurements.
+All figures are computed directly from SI physical constants in `scripts/compare_lifting_vs_wormhole.py` and exported to `data/results.json`. They represent **order-of-magnitude model calculations and characteristic scales**, not empirical measurements.
 
 | Metric | Value | Notes |
 | --- | ---: | --- |
@@ -25,9 +25,9 @@ All figures are computed directly from SI physical constants in `scripts/compare
 | 100-yr H$\to$He fusion potential ($X=0.73$) | $2.91 \times 10^{36}\ \mathrm{J}$ | $\approx 241\times$ lifting input energy |
 | Wormhole static scale $\|E_{\mathrm{MT}}\| = c^4 r_0 / G$ ($r_0 = 1\ \mathrm{m}$) | $1.21 \times 10^{44}\ \mathrm{J}$ | $\approx 2.13 \times 10^5\times$ 100-yr $E_{\mathrm{rest}}$ |
 | Wormhole static scale $\|E_{\mathrm{MT}}\| = c^4 r_0 / G$ ($r_0 = 1\ \mathrm{km}$) | $1.21 \times 10^{47}\ \mathrm{J}$ | $\approx 2.13 \times 10^8\times$ 100-yr $E_{\mathrm{rest}}$ |
-| Wormhole 5-min dynamical turnover proxy ($c^5 \cdot 300\,\mathrm{s} / G$) | $1.09 \times 10^{55}\ \mathrm{J}$ | $r_0$-invariant GR luminosity scale ($\approx 1.91 \times 10^{16}\times$ 100-yr $E_{\mathrm{rest}}$) |
+| Assumed full exotic-matter refresh every $r_0/c$ for 5 min ($c^5 \cdot 300\,\mathrm{s} / G$) | $1.09 \times 10^{55}\ \mathrm{J}$ | Pessimistic assumption, not a derived cost; $r_0$-invariant ($\approx 1.91 \times 10^{16}\times$ 100-yr $E_{\mathrm{rest}}$) |
 
-*Caveat:* Following Visser, Kar, & Dadhich (2003), piecewise wormhole geometries exist mathematically with arbitrarily small *volume-integral* exotic matter, but they incur extreme thin-shell/pressure tradeoffs and remain constrained by Ford–Roman (1996) quantum inequalities with no known physical mechanism for macroscopic negative-energy engineering.
+*Caveat:* The wormhole ratios hold only **if** the exotic-energy requirement is of order $c^4 r_0/G$. That is a characteristic scale, not a lower bound: Visser, Kar, & Dadhich (2003) construct wormhole geometries with arbitrarily small *volume-integrated* exotic matter, for which the ordering can reverse. Such geometries remain constrained by Ford–Roman (1996) quantum inequalities, and no mechanism for producing macroscopic exotic matter is known.
 
 ## Repository Structure
 

@@ -1,16 +1,16 @@
-# Magnetic-Ring Star Lifting vs. Traversable Wormhole Extraction: Why Solid-Body Scooping Fails and Five Minutes of Exotic Matter Outcost a Century of Solar Harvest
+# Magnetic-Ring Star Lifting vs. Traversable Wormhole Extraction: Why Solid-Body Scooping Fails and When Five Minutes of Exotic Matter Would Outcost a Century of Solar Harvest
 
 **Author:** Hyeon-Geun Oh (`오현근` / `吳賢根`)  
 **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** https://orcid.org/0009-0007-6327-2520  
-**Version:** v0.1.0 (Working Paper; DOI release pending)  
+**Version:** revised after v0.1.0 (Working Paper; DOI release pending)  
 **Date:** December 22, 2026  
 
 ---
 
 ## Abstract
 
-We formalize and quantitatively evaluate a three-part astroengineering thesis originally posed in Korean: that stellar matter cannot be harvested by mechanical solid-body scooping, that megascale magnetic-ring pinching (*Huff-n-Puff* star lifting) paired with an external collector provides the physically viable pathway, and that maintaining a traversable wormhole for even five minutes (300 s) would vastly exceed the energy value of a century's worth of extracted solar plasma. Using standard SI physical constants (CODATA 2018 / IAU 2015 nominal values), we compute the radiative, gravitational, and magnetohydrodynamic barriers to mechanical extraction; evaluate magnetic pressure $P_B = B^2 / (2\mu_0)$, plasma beta, and 100-year mass-energy yields across six star-lifting power allocations; and compare those yields against classical Morris–Thorne exotic-energy scales, thin-shell proxies, and Ford–Roman quantum-inequality constraints. Under an industrial baseline star lifter consuming $1\%$ of solar luminosity ($0.01\,L_\odot$) at $10\%$ lifting efficiency, a 100-year harvest yields $6.33 \times 10^{21}\ \mathrm{kg}$ ($1.06 \times 10^{-3}\,M_\oplus$), equivalent to $E_{\mathrm{rest}} = 5.69 \times 10^{38}\ \mathrm{J}$ (or $E_{\mathrm{fusion}} = 2.91 \times 10^{36}\ \mathrm{J}$ in H$\to$He fusion potential). By contrast, even the *static* characteristic exotic-energy scale $|E_{\mathrm{MT}}| = c^4 r_0 / G$ for a $1\ \mathrm{m}$ wormhole throat is $1.21 \times 10^{44}\ \mathrm{J}$—exceeding the 100-year rest-mass yield by a factor of $2.13 \times 10^5$ and the fusion yield by $4.16 \times 10^7$—while a $1\ \mathrm{km}$ throat reaches $1.21 \times 10^{47}\ \mathrm{J}$ ($2.13 \times 10^8\times$ $E_{\mathrm{rest}}$). If the throat requires stabilization on its light-crossing timescale over 300 s, the throat radius cancels out and yields the $r_0$-invariant general-relativistic scale $c^5 (300\,\mathrm{s})/G \approx 1.09 \times 10^{55}\ \mathrm{J}$. We explicitly distinguish model calculations and order-of-magnitude proxies from empirical measurements, note the mathematical existence of arbitrarily small *integrated* violation metrics (Visser, Kar, & Dadhich, 2003), and document all code and reproducibility metadata.
+We formalize and quantitatively evaluate a three-part astroengineering thesis originally posed in Korean: that stellar matter cannot be harvested by mechanical solid-body scooping, that megascale magnetic-ring pinching (*Huff-n-Puff* star lifting) paired with an external collector provides the physically viable pathway, and that maintaining a traversable wormhole for even five minutes (300 s) would exceed the energy value of a century's worth of extracted solar plasma. Using standard SI physical constants (CODATA 2018 / IAU 2015 nominal values), we compute the radiative, gravitational, and magnetohydrodynamic barriers to mechanical extraction; evaluate magnetic pressure $P_B = B^2 / (2\mu_0)$, plasma beta, and 100-year mass-energy yields across six star-lifting power allocations; and compare those yields against the characteristic Morris–Thorne exotic-energy scale, and discuss energy-condition and quantum-inequality results that limit the comparison. Under an industrial baseline star lifter consuming $1\%$ of solar luminosity ($0.01\,L_\odot$) at $10\%$ lifting efficiency, a 100-year harvest yields $6.33 \times 10^{21}\ \mathrm{kg}$ ($1.06 \times 10^{-3}\,M_\oplus$), equivalent to $E_{\mathrm{rest}} = 5.69 \times 10^{38}\ \mathrm{J}$ (or $E_{\mathrm{fusion}} = 2.91 \times 10^{36}\ \mathrm{J}$ in H$\to$He fusion potential). By contrast, the characteristic exotic-energy scale $|E_{\mathrm{MT}}| = c^4 r_0 / G$ for a $1\ \mathrm{m}$ wormhole throat is $1.21 \times 10^{44}\ \mathrm{J}$—exceeding the 100-year rest-mass yield by a factor of $2.13 \times 10^5$ and the fusion yield by $4.16 \times 10^7$—while a $1\ \mathrm{km}$ throat reaches $1.21 \times 10^{47}\ \mathrm{J}$ ($2.13 \times 10^8\times$ $E_{\mathrm{rest}}$). The third part of the thesis therefore holds *if* the wormhole costs an energy of order $c^4 r_0/G$. That scale is not a lower bound: geometries with arbitrarily small *integrated* energy-condition violation exist (Visser, Kar, & Dadhich, 2003), and for them the ordering can reverse. We distinguish model calculations from empirical measurements and document all code and reproducibility metadata.
 
 **Keywords:** star lifting, magnetic pinch, solar plasma extraction, traversable wormholes, exotic matter, quantum inequalities, astroengineering economics
 
@@ -18,7 +18,7 @@ We formalize and quantitatively evaluate a three-part astroengineering thesis or
 
 ## 1. Introduction
 
-Extracting raw matter from a main-sequence star—commonly known as *star lifting*—offers the largest local baryonic resource base in a planetary system, predominantly hydrogen and helium for fusion fuel, stellar lifetime extension, or megastructure construction (Criswell, 1985; Beech, 2008). This working paper translates and rigorously stress-tests an intuitive engineering thesis originally formulated by the author in Korean:
+Extracting raw matter from a main-sequence star—commonly known as *star lifting*—offers the largest local baryonic resource base in a planetary system, predominantly hydrogen and helium for fusion fuel, stellar lifetime extension, or megastructure construction (Criswell, 1985; Beech, 2008). This working paper translates and tests an intuitive engineering thesis originally formulated by the author in Korean:
 
 > *"어케 퍼오긴 가서 삽으로 떠올순 없잖아 자석들로 고리를 만들어서 눌러준 다음에 포집기로 가져와야해 웜홀로 퍼올수도 있기야 하겟지만 그랫다간 거기서 100년동안 퍼올리는 물질보다 5분 유지비가 더 비쌀듯"*  
 > *(Translation: "How would you even scoop it up? You can't go there with a shovel. You have to build rings of magnets to squeeze it and bring it to a collector. Sure, you could pull it through a wormhole, but keeping it open for 5 minutes would probably cost more than 100 years of harvested material.")*
@@ -122,32 +122,32 @@ maintaining a traversable throat at $r = r_0$ requires the flare-out condition $
 
 ### 4.2 Static vs. Dynamical 5-Minute Energy Proxies
 
-We compute three distinct order-of-magnitude benchmarks for a wormhole throat of radius $r_0$ operated over $\tau = 300\ \mathrm{s}$ (5 minutes), carefully keeping static requirements distinct from dynamical turnover assumptions:
+We compute three order-of-magnitude benchmarks for a wormhole throat of radius $r_0$. None of them is a lower bound (Section 4.3).
 
-1. **Classical Static Characteristic Scale ($|E_{\mathrm{MT}}|$):**
+1. **Characteristic Scale ($|E_{\mathrm{MT}}|$):**
    $$|M_{\mathrm{MT}}(r_0)| = \frac{c^2}{G} r_0, \qquad |E_{\mathrm{MT}}(r_0)| = \frac{c^4}{G} r_0.$$
    For $r_0 = 1\ \mathrm{m}$, $|M_{\mathrm{MT}}| \approx 1.35 \times 10^{27}\ \mathrm{kg}$ ($6.77 \times 10^{-4}\,M_\odot$) and $|E_{\mathrm{MT}}| \approx 1.21 \times 10^{44}\ \mathrm{J}$. For $r_0 = 1\ \mathrm{km}$, $|M_{\mathrm{MT}}| \approx 0.677\,M_\odot$ and $|E_{\mathrm{MT}}| \approx 1.21 \times 10^{47}\ \mathrm{J}$.
-2. **Thin-Shell Static Proxy ($1\%\,r_0$):** Concentrating the exotic-matter region into a shell of thickness $\Delta = 0.01\,r_0$ lowers the static energy scale by two orders of magnitude ($1.21 \times 10^{42}\ \mathrm{J}$ at $r_0 = 1\ \mathrm{m}$)—still vastly larger than 100 years of industrial star lifting.
-3. **Dynamical 5-Minute Turnover Proxy ($E_{\mathrm{dyn}}$):** If an unstable throat must be actively refreshed on its light-crossing timescale $t_c = r_0 / c$, then over $\tau = 300\ \mathrm{s}$ it undergoes $N_{300} = 300\,\mathrm{s}/(r_0/c)$ cycles. The throat radius cancels identically:
+2. **Flat Cut-and-Paste Thin Shell:** Joining two copies of flat space at $r_0$ gives a surface energy density $-c^4/(2\pi G r_0)$ and a total of $-2c^4 r_0/G$ ($2.42 \times 10^{44}\ \mathrm{J}$ in magnitude at $r_0 = 1\ \mathrm{m}$). The total does not depend on the shell thickness, so making the layer thinner does not by itself reduce it. (Version 0.1.0 wrongly scaled the energy down in proportion to thickness.)
+3. **Assumed 5-Minute Turnover ($E_{\mathrm{dyn}}$):** *If* all the exotic matter had to be replaced on the light-crossing timescale $t_c = r_0 / c$, then over $\tau = 300\ \mathrm{s}$ it undergoes $N_{300} = 300\,\mathrm{s}/(r_0/c)$ cycles. The throat radius cancels identically:
    $$E_{\mathrm{dyn}}(300\,\mathrm{s}) = |E_{\mathrm{MT}}(r_0)| \cdot \frac{\tau}{r_0 / c} = \frac{c^5}{G}\,\tau \approx 1.09 \times 10^{55}\ \mathrm{J},$$
-   which is simply the fundamental general-relativistic luminosity scale ($c^5 / G \approx 3.63 \times 10^{52}\ \mathrm{W}$) multiplied by 300 seconds.
+   which is simply the fundamental general-relativistic luminosity scale ($c^5 / G \approx 3.63 \times 10^{52}\ \mathrm{W}$) multiplied by 300 seconds. This is an assumed pessimistic scenario, not a derived cost: a static solution needs no refresh.
 
-| Throat Radius $r_0$ (m) | Static $\|M_{\mathrm{MT}}\|$ ($M_\odot$) | Static $\|E_{\mathrm{MT}}\|$ (J) | Thin-Shell $1\%$ Proxy (J) | Light-Crossing $t_c$ (s) | $E_{\mathrm{dyn}}$ (300 s, J) | FR Shell Proxy $\sqrt{r_0 \ell_P}$ (m) |
+| Throat Radius $r_0$ (m) | Static $\|M_{\mathrm{MT}}\|$ ($M_\odot$) | Static $\|E_{\mathrm{MT}}\|$ (J) | Flat Thin Shell (J) | Light-Crossing $t_c$ (s) | $E_{\mathrm{dyn}}$ (300 s, J) | FR Shell Proxy $\sqrt{r_0 \ell_P}$ (m) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0.01 | $6.77 \times 10^{-6}$ | $1.21 \times 10^{42}$ | $1.21 \times 10^{40}$ | $3.34 \times 10^{-11}$ | $1.09 \times 10^{55}$ | $4.02 \times 10^{-19}$ |
-| **1.0** | **$6.77 \times 10^{-4}$** | **$1.21 \times 10^{44}$** | **$1.21 \times 10^{42}$** | **$3.34 \times 10^{-9}$** | **$1.09 \times 10^{55}$** | **$4.02 \times 10^{-18}$** |
-| 10.0 | $6.77 \times 10^{-3}$ | $1.21 \times 10^{45}$ | $1.21 \times 10^{43}$ | $3.34 \times 10^{-8}$ | $1.09 \times 10^{55}$ | $1.27 \times 10^{-17}$ |
-| 100.0 | $6.77 \times 10^{-2}$ | $1.21 \times 10^{46}$ | $1.21 \times 10^{44}$ | $3.34 \times 10^{-7}$ | $1.09 \times 10^{55}$ | $4.02 \times 10^{-17}$ |
-| **1000.0** | **$0.677$** | **$1.21 \times 10^{47}$** | **$1.21 \times 10^{45}$** | **$3.34 \times 10^{-6}$** | **$1.09 \times 10^{55}$** | **$1.27 \times 10^{-16}$** |
-| $10^5$ | $67.7$ | $1.21 \times 10^{49}$ | $1.21 \times 10^{47}$ | $3.34 \times 10^{-4}$ | $1.09 \times 10^{55}$ | $1.27 \times 10^{-15}$ |
-| $6.96 \times 10^8$ ($R_\odot$) | $4.71 \times 10^5$ | $8.42 \times 10^{52}$ | $8.42 \times 10^{50}$ | $2.32$ | $1.09 \times 10^{55}$ | $1.06 \times 10^{-13}$ |
+| 0.01 | $6.77 \times 10^{-6}$ | $1.21 \times 10^{42}$ | $2.42 \times 10^{42}$ | $3.34 \times 10^{-11}$ | $1.09 \times 10^{55}$ | $4.02 \times 10^{-19}$ |
+| **1.0** | **$6.77 \times 10^{-4}$** | **$1.21 \times 10^{44}$** | **$2.42 \times 10^{44}$** | **$3.34 \times 10^{-9}$** | **$1.09 \times 10^{55}$** | **$4.02 \times 10^{-18}$** |
+| 10.0 | $6.77 \times 10^{-3}$ | $1.21 \times 10^{45}$ | $2.42 \times 10^{45}$ | $3.34 \times 10^{-8}$ | $1.09 \times 10^{55}$ | $1.27 \times 10^{-17}$ |
+| 100.0 | $6.77 \times 10^{-2}$ | $1.21 \times 10^{46}$ | $2.42 \times 10^{46}$ | $3.34 \times 10^{-7}$ | $1.09 \times 10^{55}$ | $4.02 \times 10^{-17}$ |
+| **1000.0** | **$0.677$** | **$1.21 \times 10^{47}$** | **$2.42 \times 10^{47}$** | **$3.34 \times 10^{-6}$** | **$1.09 \times 10^{55}$** | **$1.27 \times 10^{-16}$** |
+| $10^5$ | $67.7$ | $1.21 \times 10^{49}$ | $2.42 \times 10^{49}$ | $3.34 \times 10^{-4}$ | $1.09 \times 10^{55}$ | $1.27 \times 10^{-15}$ |
+| $6.96 \times 10^8$ ($R_\odot$) | $4.71 \times 10^5$ | $8.42 \times 10^{52}$ | $1.68 \times 10^{53}$ | $2.32$ | $1.09 \times 10^{55}$ | $1.06 \times 10^{-13}$ |
 
 ### 4.3 Ford–Roman Quantum Inequalities and the Visser–Kar–Dadhich Caveat
 
 Two critical theoretical nuances must be stated honestly:
 
 1. **Ford–Roman Quantum Inequalities (Ford & Roman, 1996):** Quantum field theory limits the magnitude and duration of negative energy densities sampled along timelike geodesics (e.g., $\hat{\rho}(\tau) \ge -\frac{3\hbar}{32\pi^2 c^3 \tau^4}$ for a massless scalar field with Lorentzian sampling in flat spacetime). For a macroscopic wormhole throat supported by quantum negative energy, the negative energy must typically be compressed into an extraordinarily thin layer far below the throat radius (scaling as $\sim \sqrt{r_0 \ell_P} \sim 10^{-18}\text{--}10^{-16}\ \mathrm{m}$ for $r_0 = 1\text{--}1000\ \mathrm{m}$), severely constraining practical stability and throughput.
-2. **Arbitrarily Small Integrated Violations (Visser, Kar, & Dadhich, 2003):** Mathematically, one can construct piecewise static wormhole metrics where the *volume integral* quantifier $\int (\rho + p_r)\,dV$ of NEC-violating matter is arbitrarily small. However, minimizing the total integrated exotic mass pushes the geometry toward extreme pressure gradients, fine-tuned surrounding ordinary-matter shells, and unverified quantum stability. Crucially, no known physical mechanism exists to synthesize, trap, or sustain macroscopic exotic matter at all—let alone in an industrial plasma-extraction loop.
+2. **Arbitrarily Small Integrated Violations (Visser, Kar, & Dadhich, 2003):** Mathematically, one can construct piecewise static wormhole metrics where the *volume integral* quantifier $\int (\rho + p_r)\,dV$ of NEC-violating matter is arbitrarily small. The scale $c^4 r_0/G$ is therefore not a minimum, and the comparison in Section 5 reverses for any geometry whose integrated exotic energy falls below $4.7 \times 10^{-6}$ (against $E_{\mathrm{rest}}$) or $2.4 \times 10^{-8}$ (against $E_{\mathrm{fusion}}$) of that scale at $r_0 = 1\ \mathrm{m}$. Minimizing the total integrated exotic mass does push the geometry toward extreme pressure gradients, fine-tuned surrounding ordinary-matter shells, and unverified quantum stability. Crucially, no known physical mechanism exists to synthesize, trap, or sustain macroscopic exotic matter at all—let alone in an industrial plasma-extraction loop.
 
 ---
 
@@ -155,14 +155,14 @@ Two critical theoretical nuances must be stated honestly:
 
 ![100-Year Star Lifting vs. 5-Minute Wormhole Energy Scale](figures/fig1_lifting_vs_wormhole_energy.png)
 
-Comparing the **Industrial Baseline** star lifter ($1\%\,L_\odot$, $\eta = 0.10$, 100-year harvest) against wormhole characteristic scales yields decisive ratios:
+Comparing the **Industrial Baseline** star lifter ($1\%\,L_\odot$, $\eta = 0.10$, 100-year harvest) against the wormhole characteristic scale $c^4 r_0/G$ yields the ratios below. They hold only if the real requirement is of that order; Section 4.3 explains why it could be far smaller.
 
 - **$r_0 = 1\ \mathrm{m}$ Static Scale / 100-yr $E_{\mathrm{rest}}$:** $2.13 \times 10^5\times$ (over $212{,}000\times$ larger)
 - **$r_0 = 1\ \mathrm{m}$ Static Scale / 100-yr $E_{\mathrm{fusion}}$:** $4.16 \times 10^7\times$ (over $41.6\text{ million}\times$ larger)
 - **$r_0 = 1\ \mathrm{km}$ Static Scale / 100-yr $E_{\mathrm{rest}}$:** $2.13 \times 10^8\times$
 - **$r_0 = 1\ \mathrm{km}$ Static Scale / 100-yr $E_{\mathrm{fusion}}$:** $4.16 \times 10^{10}\times$
 - **Dyson-Limit (100% $L_\odot$, 100% eff.) vs. $r_0 = 1\ \mathrm{m}$ Static:** Even capturing *every watt* of the Sun's luminosity for a full century at 100% efficiency falls short of a single 1 m throat's static characteristic scale by a factor of **$212.6\times$** (and short of a 1 km throat by **$2.13 \times 10^5\times$**).
-- **Dynamical 5-Minute Turnover Proxy / 100-yr $E_{\mathrm{rest}}$:** $1.91 \times 10^{16}\times$.
+- **Assumed 5-Minute Turnover / 100-yr $E_{\mathrm{rest}}$:** $1.91 \times 10^{16}\times$.
 
 Moreover, mass throughput through a $1\ \mathrm{m}$ throat at illustrative near-photospheric density ($\rho = 10^{-4}\ \mathrm{kg\,m^{-3}}$) and flow speed ($v = 10^5\ \mathrm{m\,s^{-1}}$) moves only $\sim 9.4 \times 10^3\ \mathrm{kg}$ in 5 minutes—completely negligible compared to $6.33 \times 10^{21}\ \mathrm{kg}$ harvested over 100 years by magnetic-ring star lifting.
 
@@ -171,7 +171,7 @@ Moreover, mass throughput through a $1\ \mathrm{m}$ throat at illustrative near-
 ## 6. Limitations, Open Engineering Problems, and Epistemic Notes
 
 1. **Order-of-Magnitude Nature:** All star-lifting efficiencies ($\eta$), power allocations ($f_L$), and wormhole turnover assumptions are illustrative model parameters, not empirical engineering specifications.
-2. **Negative Energy vs. Positive Power Bill:** General-relativistic exotic mass-energy ($|E_{\mathrm{MT}}|$) is a geometric stress-energy requirement rather than an ordinary electrical utility bill. Because no known physical reactor generates macroscopic negative energy, the energy comparison serves as an *order-of-magnitude physical-scale bound* rather than a literal dollar-cost quote.
+2. **Negative Energy vs. Positive Power Bill:** General-relativistic exotic mass-energy ($|E_{\mathrm{MT}}|$) is a geometric stress-energy requirement rather than an ordinary electrical utility bill. Because no known physical reactor generates macroscopic negative energy, the energy comparison compares physical scales. It is neither a bound nor a literal cost.
 3. **Unresolved Star-Lifting Engineering:** Megascale coil survivability, autonomous MHD stabilization against coronal mass ejections, radiative heat rejection near $1\,R_\odot$, and multi-AU plasma collector capture fractions remain unsolved engineering challenges.
 4. **Prior Related Work Note:** This repository builds conceptually on `https://github.com/ohhyeongeun/stellar-lifting-aestivation-limits-paper` (`v0.1.0`), which currently has a pending DOI release and no minted Zenodo DOI.
 

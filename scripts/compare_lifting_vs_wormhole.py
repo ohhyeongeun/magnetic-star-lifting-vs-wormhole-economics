@@ -137,10 +137,14 @@ def compute_wormhole_estimates() -> list[dict]:
     Models included:
     - Classical static throat scale: |E_MT| = (c^4 / G) * r_0
       (|M_MT| = (c^2 / G) * r_0).
-    - Thin-shell ratio proxy: |E_shell(f)| = f_shell * (c^4 / G) * r_0,
-      representing exotic matter concentrated in shell thickness Delta = f_shell * r_0.
-    - Dynamical refresh proxy over 300 s: N_300 = 300 s / (r_0 / c).
-      Reported separately so static vs. dynamic assumptions are never conflated.
+      This is a characteristic scale of some Morris-Thorne geometries, not a lower
+      bound: Visser, Kar & Dadhich (2003) construct traversable wormholes whose
+      integrated energy-condition violation is arbitrarily small.
+    - Flat cut-and-paste thin shell: |E_shell| = 2 (c^4 / G) * r_0. The surface energy
+      density -c^4 / (2 pi G r_0) does not depend on the shell thickness, so
+      concentrating exotic matter in a thinner layer does not by itself lower the total.
+    - Dynamical refresh over 300 s: N_300 = 300 s / (r_0 / c). This is an assumption
+      (full replacement every light-crossing time); a static solution needs no refresh.
     - Plasma mass-flow capacity upper bound at throat for reference density
       rho_plasma = 1e-4 kg/m^3 (dense chromospheric/photospheric plasma) and
       thermal/pinch flow speed v_flow = 1e5 m/s.
@@ -157,8 +161,8 @@ def compute_wormhole_estimates() -> list[dict]:
         n_refresh_300 = T_WORMHOLE_S / t_cross
         e_dyn_300 = e_mt * n_refresh_300
 
-        # Illustrative thin-shell (Delta = 1e-2 * r0) lower-bound static energy
-        e_shell_1pct = 1e-2 * e_mt
+        # Flat (zero exterior mass) cut-and-paste shell: 4 pi r0^2 * c^4 / (2 pi G r0)
+        e_shell_flat = 2.0 * e_mt
 
         # Ford-Roman quantum inequality shell scale proxy (dimensional estimate: sqrt(r0 * l_P))
         delta_fr_proxy = math.sqrt(r0 * L_PLANCK)
@@ -174,7 +178,7 @@ def compute_wormhole_estimates() -> list[dict]:
             "M_exotic_static_kg": m_mt,
             "M_exotic_static_M_sun": m_mt / M_SUN,
             "E_exotic_static_J": e_mt,
-            "E_exotic_thin_shell_1pct_J": e_shell_1pct,
+            "E_exotic_flat_thin_shell_J": e_shell_flat,
             "t_light_crossing_s": t_cross,
             "N_refresh_5min": n_refresh_300,
             "E_exotic_dynamic_5min_proxy_J": e_dyn_300,
@@ -204,15 +208,12 @@ def generate_figures(lifting_rows: list[dict], mag_rows: list[dict], wh_rows: li
 
     radii = np.array([r["throat_radius_m"] for r in wh_rows])
     e_static = np.array([r["E_exotic_static_J"] for r in wh_rows])
-    e_shell = np.array([r["E_exotic_thin_shell_1pct_J"] for r in wh_rows])
     e_dyn = np.array([r["E_exotic_dynamic_5min_proxy_J"] for r in wh_rows])
 
     ax.loglog(radii, e_static, "o-", color="#b91c1c", linewidth=2.2, markersize=6,
-              label=r"Wormhole static scale $|E_{\mathrm{MT}}| = c^4 r_0 / G$")
-    ax.loglog(radii, e_shell, "s--", color="#ea580c", linewidth=1.8, markersize=5,
-              label=r"Wormhole thin-shell ($1\%\,r_0$) static proxy")
+              label=r"Wormhole characteristic scale $c^4 r_0 / G$ (not a lower bound)")
     ax.loglog(radii, e_dyn, "^:", color="#7f1d1d", linewidth=1.8, markersize=5,
-              label=r"Wormhole 5-min turnover proxy $|E_{\mathrm{MT}}|\cdot (300\,\mathrm{s}/(r_0/c))$")
+              label=r"Assumed full refresh each $r_0/c$ for 300 s: $c^5 (300\,\mathrm{s})/G$")
 
     ax.axhline(baseline_row["E_rest_100yr_J"], color="#1d4ed8", linestyle="-", linewidth=2.0,
                label=r"Star lifting 100 yr $E_{\mathrm{rest}}$ (1% $L_\odot$, $\eta=0.10$)")
@@ -314,6 +315,8 @@ def main() -> None:
             "ratio_wh1km_static_to_ind_E_rest": wh_1km["E_exotic_static_J"] / ind["E_rest_100yr_J"],
             "ratio_wh1km_static_to_ind_E_fusion": wh_1km["E_exotic_static_J"] / ind["E_fusion_100yr_J"],
             "ratio_wh1m_dyn5m_to_ind_E_rest": wh_1m["E_exotic_dynamic_5min_proxy_J"] / ind["E_rest_100yr_J"],
+            "break_even_fraction_of_static_scale_1m_E_rest": ind["E_rest_100yr_J"] / wh_1m["E_exotic_static_J"],
+            "break_even_fraction_of_static_scale_1m_E_fusion": ind["E_fusion_100yr_J"] / wh_1m["E_exotic_static_J"],
             "ratio_wh1m_static_to_dyson_E_rest": wh_1m["E_exotic_static_J"] / dyson["E_rest_100yr_J"],
             "ratio_wh1km_static_to_dyson_E_rest": wh_1km["E_exotic_static_J"] / dyson["E_rest_100yr_J"],
         },
