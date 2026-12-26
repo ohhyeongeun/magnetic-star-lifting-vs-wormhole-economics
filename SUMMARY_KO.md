@@ -2,7 +2,7 @@
 
 **제목:** 자기장 고리 기반 항성 물질 채굴(Star Lifting) vs. 횡단 가능 웜홀 추출: 기계식 채굴의 불가능성과 5분 유지비가 100년 수확량을 넘는 조건  
 **저자:** 오현근 (`Hyeon-Geun Oh`, `吳賢根`)  
-**소속:** 청주대학교 지적학과 (`Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea`)  
+**소속:** 청주대학교 인문사회대학 지적학과 (`Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea`)  
 **ORCID:** https://orcid.org/0009-0007-6327-2520
 
 ## 핵심 테제
