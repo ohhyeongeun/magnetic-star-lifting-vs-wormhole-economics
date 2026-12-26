@@ -2,7 +2,7 @@
 
 **Working Paper (revised after v0.1.0, DOI release pending)**  
 **Author:** Hyeon-Geun Oh (`오현근` / `吳賢根`)  
-**Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
+**Affiliation:** Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 
 > **Core Thesis (Original Korean):**  

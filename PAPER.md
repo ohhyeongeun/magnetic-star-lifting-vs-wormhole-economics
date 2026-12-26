@@ -1,7 +1,7 @@
 # Magnetic-Ring Star Lifting vs. Traversable Wormhole Extraction: Why Solid-Body Scooping Fails and When Five Minutes of Exotic Matter Would Outcost a Century of Solar Harvest
 
 **Author:** Hyeon-Geun Oh (`오현근` / `吳賢根`)  
-**Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
+**Affiliation:** Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** https://orcid.org/0009-0007-6327-2520  
 **Version:** revised after v0.1.0 (Working Paper; DOI release pending)  
 **Date:** December 22, 2026  
