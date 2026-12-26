@@ -181,6 +181,8 @@ Moreover, mass throughput through a $1\ \mathrm{m}$ throat at illustrative near-
 
 This working paper, its mathematical formatting, the reproducible Python simulation and plotting script (`scripts/compare_lifting_vs_wormhole.py`), the LaTeX manuscript (`paper/paper.tex`), and the Korean summary (`SUMMARY_KO.md`) were drafted and edited with AI assistance based on the author's original thesis, conceptual framing, and repository requirements. All cited references were verified against published bibliographic metadata with no fabricated DOIs or citations. The author retains full responsibility for the final content, interpretation, and scholarly accuracy.
 
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, and to draft the added source notes, keywords and limitations.
+
 ---
 
 ## 8. References

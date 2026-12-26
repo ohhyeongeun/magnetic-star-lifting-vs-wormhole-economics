@@ -17,11 +17,15 @@
 
 \date{December 22, 2026 \quad (Working Paper, revised after v0.1.0; DOI release pending)}
 
+\setlength{\emergencystretch}{3em}
 \begin{document}
 \maketitle
 
 \begin{abstract}
 We formalize and quantitatively evaluate a three-part astroengineering thesis originally posed in Korean: that stellar matter cannot be harvested by mechanical solid-body scooping, that megascale magnetic-ring pinching (\emph{Huff-n-Puff} star lifting) paired with an external collector provides the physically viable pathway, and that maintaining a traversable wormhole for five minutes (300\,s) would exceed the energy value of a century of extracted solar plasma. Using CODATA 2018 / IAU 2015 SI constants, we compare magnetic pressure $P_B = B^2/(2\mu_0)$, plasma beta, and 100-year star-lifting yields against the characteristic Morris--Thorne exotic-energy scale, and discuss energy-condition and quantum-inequality results that limit the comparison. At an industrial baseline allocating $1\%$ of solar luminosity ($0.01\,L_\odot$) at $10\%$ efficiency, a 100-year harvest yields $6.33 \times 10^{21}$\,kg ($1.06 \times 10^{-3}\,M_\oplus$), corresponding to $E_{\mathrm{rest}} = 5.69 \times 10^{38}$\,J and H$\to$He fusion potential $E_{\mathrm{fusion}} = 2.91 \times 10^{36}$\,J. By contrast, the characteristic exotic-energy scale $|E_{\mathrm{MT}}| = c^4 r_0 / G$ for a $1$\,m throat is $1.21 \times 10^{44}$\,J ($2.13 \times 10^5\times$ the 100-year $E_{\mathrm{rest}}$), and for a $1$\,km throat is $1.21 \times 10^{47}$\,J ($2.13 \times 10^8\times$ $E_{\mathrm{rest}}$). The third part of the thesis therefore holds \emph{if} the wormhole costs an energy of order $c^4 r_0/G$. That scale is not a lower bound: geometries with arbitrarily small integrated energy-condition violation exist (Visser, Kar, and Dadhich, 2003), and for them the ordering can reverse. All numeric scenarios are explicitly labeled as reproducible model calculations rather than empirical measurements.
+
+\medskip
+\noindent\textbf{Keywords:} star lifting; magnetic pressure; traversable wormhole; exotic matter; energy conditions; order-of-magnitude analysis
 \end{abstract}
 
 \section{Introduction}
@@ -42,11 +46,11 @@ In a Criswell-style \emph{Huff-n-Puff} system, superconducting or megascale magn
 \end{equation}
 pinching solar plasma and guiding it along open polar field lines to a remote collector station. At $B = 1$\,T, $P_B \approx 3.98 \times 10^5$\,Pa ($\sim 3.93$\,atm), yielding plasma beta $\beta = P_{\mathrm{gas}}/P_B \approx 0.025$ in the photosphere ($P_{\mathrm{gas}} \sim 10^4$\,Pa) and far lower in the chromosphere and corona.
 
-For power allocation $f_L = P_{\mathrm{in}}/L_\odot$ and lifting efficiency $\eta$, the mass-extraction rate is $\dot{M} = \eta f_L L_\odot / \varepsilon_{\mathrm{esc}}$. Over $t_{100} = 3.15576 \times 10^9$\,s (100 years), Table~\ref{tab:lifting} reports model yields computed by \texttt{scripts/compare\_lifting\_vs\_wormhole.py}.
+For power allocation $f_L = P_{\mathrm{in}}/L_\odot$ and lifting efficiency $\eta$, the mass-extraction rate is $\dot{M} = \eta f_L L_\odot / \varepsilon_{\mathrm{esc}}$. Over $t_{100} = 3.15576 \times 10^9$\,s (100 years), Table~\ref{tab:lifting} reports model yields computed by \texttt{scripts/\allowbreak{}compare\_\allowbreak{}lifting\_\allowbreak{}vs\_\allowbreak{}wormhole.\allowbreak{}py}.
 
 \begin{table}[h]
 \centering
-\caption{Model 100-year magnetic-ring star-lifting yields (SI constants; $X=0.73$, pp-chain $\sim 0.7\%$ efficiency).}
+\caption{Model 100-year magnetic-ring star-lifting yields (SI constants; $X=0.73$, pp-chain $\sim 0.7\%$ efficiency). Source: author's calculations.}
 \label{tab:lifting}
 \small
 \begin{tabular}{@{}lrrrrr@{}}
@@ -66,7 +70,7 @@ Dyson-Limit Theoretical & $1.0$ & 1.00 & $2.01 \times 10^{15}$ & $6.33 \times 10
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.95\textwidth]{../figures/fig2_magnetic_pressure_and_throughput.png}
-\caption{Magnetic pinch pressure compared with representative solar atmospheric layers (left) and 100-year harvested mass across power allocations (right).}
+\caption{Magnetic pinch pressure compared with representative solar atmospheric layers (left) and 100-year harvested mass across power allocations (right). Source: author's calculations.}
 \label{fig:mag}
 \end{figure}
 
@@ -75,7 +79,7 @@ For a static, spherically symmetric Morris--Thorne traversable wormhole (Morris 
 
 \begin{table}[h]
 \centering
-\caption{Order-of-magnitude wormhole exotic-energy scales for throat radius $r_0$ and $\tau = 300$\,s.}
+\caption{Order-of-magnitude wormhole exotic-energy scales for throat radius $r_0$ and $\tau = 300$\,s. Source: author's calculations.}
 \label{tab:wh}
 \small
 \begin{tabular}{@{}rrrrr@{}}
@@ -94,7 +98,7 @@ $6.96 \times 10^{8}$ & $4.71 \times 10^{5}$ & $8.42 \times 10^{52}$ & $1.68 \tim
 \begin{figure}[h]
 \centering
 \includegraphics[width=0.90\textwidth]{../figures/fig1_lifting_vs_wormhole_energy.png}
-\caption{Comparison of 100-year magnetic star-lifting energy yields against the characteristic wormhole scale $c^4 r_0/G$ (not a lower bound) and the assumed 5-minute full-refresh scenario.}
+\caption{Comparison of 100-year magnetic star-lifting energy yields against the characteristic wormhole scale $c^4 r_0/G$ (not a lower bound) and the assumed 5-minute full-refresh scenario. Source: author's calculations.}
 \label{fig:comp}
 \end{figure}
 
@@ -102,10 +106,19 @@ The scale $c^4 r_0/G$ is \emph{not} a lower bound. Visser, Kar, and Dadhich (200
 
 $E_{\mathrm{dyn}}$ rests on the assumption that all the exotic matter must be replaced every light-crossing time. A static solution needs no such refresh, so $E_{\mathrm{dyn}}$ illustrates one pessimistic scenario and is not a derived maintenance cost.
 
+\section{Limitations}
+Lifting efficiencies, power allocations and the wormhole turnover time are illustrative parameters and not engineering specifications.
+
+The exotic energy of general relativity is a stress-energy requirement and not an energy bill. The comparison therefore sets two physical scales side by side; it gives neither a bound nor a cost.
+
+Coil survival near the Sun, plasma stability, heat rejection and collector capture are unsolved, so the harvest figures are upper-range model outputs.
+
 \section{Conclusion and AI-Assistance Disclosure}
 If the exotic-energy requirement is of order $c^4 r_0/G$, a $1$\,m wormhole throat exceeds 100 years of industrial solar star-lifting rest-mass energy by $2.13 \times 10^5\times$ (and fusion potential by $4.16 \times 10^7\times$). A $1$\,km throat widens the gap to $2.13 \times 10^8\times$ $E_{\mathrm{rest}}$. That condition is an assumption, not a theorem: known geometries make the integrated requirement arbitrarily small, so the energy comparison alone does not rule out wormhole extraction. The firmer reason to prefer magnetic-ring star lifting is that it relies on known physics, whereas no mechanism is known for producing macroscopic exotic matter.
 
 \textbf{AI-Assistance Disclosure:} This working paper, its Python analysis script, LaTeX formatting, and Korean summary were prepared with AI assistance based on the author's original thesis and metadata specifications. All references were verified against published metadata. The author retains full responsibility for the final manuscript.
+
+\medskip\noindent In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, and to draft the added source notes, keywords and limitations.
 
 \begin{thebibliography}{9}
 \bibitem{beech2008} Beech, M. (2008). \emph{Rejuvenating the Sun and Avoiding Other Global Catastrophes}. Springer. \url{https://doi.org/10.1007/978-0-387-68129-0}
