@@ -76,3 +76,7 @@ For Zenodo metadata compatibility, `CITATION.cff` specifies the single SPDX iden
 ## AI-Assistance Disclosure
 
 This working paper, its mathematical exposition, reproducible Python simulation script, LaTeX manuscript, and Korean summary were drafted and edited with AI assistance based on the author's original thesis, conceptual framing, and metadata specifications. All cited literature was verified against published bibliographic sources (zero fabricated DOIs or references). The author retains full responsibility for the final content, interpretation, and scholarly accuracy.
+
+---
+
+**중국어판 / 中文译本:** [PDF](paper/paper.zh.pdf) · [LaTeX](paper/paper.zh.tex) — 내용이 다르면 영어판을 따릅니다. 内容如有出入，以英文版为准。

@@ -1,0 +1,141 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,tabularx,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{float,multirow}
+\xeCJKsetup{CJKspace=false}
+\setcitestyle{numbers}
+
+\title{磁环恒星提升与可穿越虫洞抽取的比较：\\为何固体舀取行不通，五分钟的奇异物质又在何时比一个世纪的太阳收获更昂贵}
+\author{吴贤根（Hyeon-Geun Oh）\\ 清州大学地籍学科，韩国清州\\ \small ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{2026年12月22日（工作论文，v0.1.0之后修订；DOI待发布）\\[2pt] \small 中文译本；内容如有出入，以英文版为准}
+\begin{document}
+\maketitle
+\begin{abstract}
+本文对最初以韩文提出的一个三部分天体工程命题加以形式化与量化评估：恒星物质无法以机械固体舀取的方式收获；兆级磁环箍缩（\emph{Huff-n-Puff}恒星提升）配合外部收集器，才是物理上可行的路径；维持可穿越虫洞五分钟（300\,s）所需的能量，将超过一个世纪所抽取太阳等离子体的能量价值。采用CODATA 2018/IAU 2015的SI常数，本文将磁压$P_B = B^2/(2\mu_0)$、等离子体$\beta$值与100年恒星提升产量，同Morris--Thorne奇异能量的特征尺度相比较，并讨论限制该比较的能量条件与量子不等式结果。在分配$1\%$太阳光度（$0.01\,L_\odot$）、效率为$10\%$的工业基线下，100年收获量为$6.33 \times 10^{21}$\,kg（$1.06 \times 10^{-3}\,M_\oplus$），对应$E_{\mathrm{rest}} = 5.69 \times 10^{38}$\,J与H$\to$He聚变潜能$E_{\mathrm{fusion}} = 2.91 \times 10^{36}$\,J。相比之下，喉部半径为$1$\,m时，奇异能量特征尺度$|E_{\mathrm{MT}}| = c^4 r_0 / G$为$1.21 \times 10^{44}$\,J（为100年$E_{\mathrm{rest}}$的$2.13 \times 10^5$倍）；喉部为$1$\,km时为$1.21 \times 10^{47}$\,J（为$E_{\mathrm{rest}}$的$2.13 \times 10^8$倍）。因此，\emph{只要}虫洞耗费的能量为$c^4 r_0/G$量级，命题的第三部分就成立。但该尺度不是下限：存在积分能量条件破坏任意小的几何（Visser, Kar, and Dadhich, 2003），对这些几何，排序可能反转。全部数值情景均明确标示为可重复的模型计算，而非经验测量。
+
+\medskip
+\noindent\textbf{关键词：}恒星提升；磁压；可穿越虫洞；奇异物质；能量条件；数量级分析
+\end{abstract}
+
+\section{引言}
+从主序星抽取物质（\emph{恒星提升}）可以开启行星系统中最大的重子物质库（Criswell, 1985; Beech, 2008）。本工作论文评估一项简明的工程假说：固体舀取在恒星大气中行不通；磁环箍缩与等离子体收集器相结合，是物理上可行的架构；而维持可穿越虫洞5分钟（300\,s）所需的奇异能量，比100年所收获太阳物质的价值更为昂贵。本文在概念上承接作者先前的存储库\texttt{stellar-lifting-aestivation-limits-paper}（v0.1.0，DOI待发布）。
+
+\section{机械舀取为何行不通}
+在太阳光球处（$R_\odot = 6.957 \times 10^8$\,m，$M_\odot = 1.98847 \times 10^{30}$\,kg，$L_\odot = 3.828 \times 10^{26}$\,W）：
+\begin{enumerate}
+  \item \textbf{辐射热障：}$F_\odot = L_\odot/(4\pi R_\odot^2) \approx 6.294 \times 10^7$\,W\,m$^{-2}$所决定的黑体平衡温度为$T_{\mathrm{eff}} = 5772$\,K，超过一切已知固体材料的熔点或升华点。
+  \item \textbf{引力抽取成本：}表面重力为$g_\odot = 274.208$\,m\,s$^{-2}$，逃逸速度为$v_{\mathrm{esc}} = 617.68$\,km\,s$^{-1}$，比结合能为$\varepsilon_{\mathrm{esc}} = G M_\odot / R_\odot = 1.9077 \times 10^{11}$\,J\,kg$^{-1}$。
+  \item \textbf{等离子体与MHD耦合：}磁雷诺数很高的电离H/He等离子体与磁场强烈耦合，其行为不同于适合机械舀取的颗粒状固体。
+\end{enumerate}
+
+\section{磁环恒星提升架构}
+在Criswell式\emph{Huff-n-Puff}系统中，超导或兆级磁线圈环施加局域磁压
+\begin{equation}
+  P_B = \frac{B^2}{2\mu_0},
+\end{equation}
+箍缩太阳等离子体，并沿极区开放磁力线将其导向远处的收集站。当$B = 1$\,T时，$P_B \approx 3.98 \times 10^5$\,Pa（$\sim 3.93$\,atm），光球中（$P_{\mathrm{gas}} \sim 10^4$\,Pa）等离子体$\beta = P_{\mathrm{gas}}/P_B \approx 0.025$，色球与日冕中则低得多。
+
+设功率分配为$f_L = P_{\mathrm{in}}/L_\odot$、提升效率为$\eta$，则质量抽取率为$\dot{M} = \eta f_L L_\odot / \varepsilon_{\mathrm{esc}}$。取$t_{100} = 3.15576 \times 10^9$\,s（100年），表~\ref{tab:lifting}报告由\texttt{scripts/\allowbreak{}compare\_\allowbreak{}lifting\_\allowbreak{}vs\_\allowbreak{}wormhole.\allowbreak{}py}计算的模型产量。
+
+\begin{table}[h]
+\centering
+\caption{100年磁环恒星提升的模型产量（SI常数；$X=0.73$，pp链效率$\sim 0.7\%$）。资料来源：作者计算。}
+\label{tab:lifting}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+情景 & $f_L$ & $\eta$ & $\dot{M}$ (kg/s) & $M_{100}$ (kg) & $E_{\mathrm{rest}}$ (J) \\
+\midrule
+自然太阳风 & -- & -- & $1.50 \times 10^{9}$ & $4.73 \times 10^{18}$ & $4.25 \times 10^{35}$ \\
+原型 & $10^{-4}$ & 0.10 & $2.01 \times 10^{10}$ & $6.33 \times 10^{19}$ & $5.69 \times 10^{36}$ \\
+\textbf{工业（基线）} & $10^{-2}$ & 0.10 & $2.01 \times 10^{12}$ & $6.33 \times 10^{21}$ & $5.69 \times 10^{38}$ \\
+高产出 & $10^{-1}$ & 0.10 & $2.01 \times 10^{13}$ & $6.33 \times 10^{22}$ & $5.69 \times 10^{39}$ \\
+乐观上限 & $10^{-1}$ & 0.50 & $1.00 \times 10^{14}$ & $3.17 \times 10^{23}$ & $2.85 \times 10^{40}$ \\
+戴森极限（理论） & $1.0$ & 1.00 & $2.01 \times 10^{15}$ & $6.33 \times 10^{24}$ & $5.69 \times 10^{41}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig2_magnetic_pressure_and_throughput.png}
+\caption{磁箍缩压力与代表性太阳大气层的比较（左），以及不同功率分配下的100年收获质量（右）。资料来源：作者计算。}
+\label{fig:mag}
+\end{figure}
+
+\section{可穿越虫洞的经济学（5分钟窗口）}
+对静态、球对称的Morris--Thorne可穿越虫洞（Morris \& Thorne, 1988），要在喉部半径$r_0$处向外张开，须以奇异物质破坏零能量条件（$\rho c^2 + p_r < 0$）（Visser, 1995）。表~\ref{tab:wh}列出特征尺度$|E_{\mathrm{MT}}(r_0)| = c^4 r_0 / G$、平坦剪切粘贴薄壳的总量$2c^4 r_0/G$，以及假定的300\,s更新量$E_{\mathrm{dyn}}(300\,\mathrm{s}) = |E_{\mathrm{MT}}| \cdot [300\,\mathrm{s}/(r_0/c)] = c^5(300\,\mathrm{s})/G \approx 1.09 \times 10^{55}$\,J。
+
+\begin{table}[h]
+\centering
+\caption{喉部半径$r_0$与$\tau = 300$\,s下虫洞奇异能量尺度的数量级。资料来源：作者计算。}
+\label{tab:wh}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r_0$ (m) & $|M_{\mathrm{MT}}|$ ($M_\odot$) & $|E_{\mathrm{MT}}|$ (J) & 平坦薄壳 (J) & $E_{\mathrm{dyn}}$ (300\,s, J) \\
+\midrule
+0.01 & $6.77 \times 10^{-6}$ & $1.21 \times 10^{42}$ & $2.42 \times 10^{42}$ & $1.09 \times 10^{55}$ \\
+\textbf{1.0} & $6.77 \times 10^{-4}$ & $1.21 \times 10^{44}$ & $2.42 \times 10^{44}$ & $1.09 \times 10^{55}$ \\
+100.0 & $6.77 \times 10^{-2}$ & $1.21 \times 10^{46}$ & $2.42 \times 10^{46}$ & $1.09 \times 10^{55}$ \\
+\textbf{1000.0} & $0.677$ & $1.21 \times 10^{47}$ & $2.42 \times 10^{47}$ & $1.09 \times 10^{55}$ \\
+$6.96 \times 10^{8}$ & $4.71 \times 10^{5}$ & $8.42 \times 10^{52}$ & $1.68 \times 10^{53}$ & $1.09 \times 10^{55}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.90\textwidth]{../figures/fig1_lifting_vs_wormhole_energy.png}
+\caption{100年磁性恒星提升能量产出同虫洞特征尺度$c^4 r_0/G$（不是下限）及假定的5分钟全量更新情景的比较。资料来源：作者计算。}
+\label{fig:comp}
+\end{figure}
+
+尺度$c^4 r_0/G$\emph{不是}下限。Visser, Kar, and Dadhich (2003)构造了体积分能量条件破坏任意小的可穿越几何，因此，在$r_0 = 1$\,m时，对积分奇异能量低于$c^4 r_0/G$的$4.7 \times 10^{-6}$倍（相对$E_{\mathrm{rest}}$）或$2.4 \times 10^{-8}$倍（相对$E_{\mathrm{fusion}}$）的任何几何，上述比较都会反转。把奇异物质集中在更薄的层中，本身并不能带来这种节省：对平坦剪切粘贴壳，表面能量密度为$-c^4/(2\pi G r_0)$，因此无论壳厚如何，总量均为$-2c^4 r_0/G$。小破坏几何是否可用则是另一个问题。Ford--Roman (1996)量子不等式严格限制持续的负能量密度，而且目前尚不知道任何宏观奇异物质的产生机制。
+
+$E_{\mathrm{dyn}}$依据的假设是，全部奇异物质必须在每个光穿越时间内更换一次。静态解并不需要这种更新，因此$E_{\mathrm{dyn}}$只说明一种悲观情景，并非推导出的维持成本。
+
+\section{局限}
+提升效率、功率分配与虫洞更新时间均为示例参数，而非工程指标。
+
+广义相对论的奇异能量是对应力能量的要求，而不是能源账单。因此，这一比较只是把两个物理尺度并置，既不给出界限，也不给出成本。
+
+线圈在太阳附近的存续、等离子体稳定性、排热与收集器捕获均未解决，故收获数字是偏上限的模型输出。
+
+\section{结论与人工智能辅助声明}
+如果奇异能量需求为$c^4 r_0/G$量级，则$1$\,m的虫洞喉部超过100年工业级太阳恒星提升的静质量能$2.13 \times 10^5$倍（超过聚变潜能$4.16 \times 10^7$倍）。$1$\,km的喉部则使差距扩大到$E_{\mathrm{rest}}$的$2.13 \times 10^8$倍。这一条件是假设，不是定理：已知的几何可使积分需求任意小，因此单凭能量比较并不能排除虫洞抽取。优先选择磁环恒星提升的更可靠理由在于，它依靠已知物理，而目前尚不知道产生宏观奇异物质的任何机制。
+
+\textbf{人工智能辅助声明：}本工作论文及其Python分析脚本、LaTeX排版与韩文摘要，系依据作者的原始命题与元数据规格，在人工智能辅助下准备。全部参考文献均对照已发表的元数据核实。作者对最终文稿负完全责任。
+
+\medskip\noindent 在2026年12月26日的修订中，使用Claude（Anthropic）对照Crossref核查文献记录，起草新增的资料来源说明、关键词与局限，并准备本中文译本。
+
+\begin{thebibliography}{9}
+\bibitem{beech2008} Beech, M. (2008). \emph{Rejuvenating the Sun and Avoiding Other Global Catastrophes}. Springer. \url{https://doi.org/10.1007/978-0-387-68129-0}
+\bibitem{criswell1985} Criswell, D. R. (1985). Solar System Industrialization: Implications for Interstellar Migrations. In B. R. Finney \& E. M. Jones (Eds.), \emph{Interstellar Migration and the Human Experience} (pp. 50--87). University of California Press.
+\bibitem{ford1996} Ford, L. H., \& Roman, T. A. (1996). Quantum field theory constrains traversable wormhole geometries. \emph{Phys.\ Rev.\ D}, 53(10), 5496--5507. \url{https://doi.org/10.1103/PhysRevD.53.5496}
+\bibitem{morris1988} Morris, M. S., \& Thorne, K. S. (1988). Wormholes in spacetime and their use for interstellar travel: A tool for teaching general relativity. \emph{Am.\ J.\ Phys.}, 56(5), 395--412. \url{https://doi.org/10.1119/1.15620}
+\bibitem{visser1995} Visser, M. (1995). \emph{Lorentzian Wormholes: From Einstein to Hawking}. American Institute of Physics.
+\bibitem{visser2003} Visser, M., Kar, S., \& Dadhich, N. (2003). Traversable wormholes with arbitrarily small energy condition violations. \emph{Phys.\ Rev.\ Lett.}, 90(20), 201102. \url{https://doi.org/10.1103/PhysRevLett.90.201102}
+\end{thebibliography}
+\end{document}
